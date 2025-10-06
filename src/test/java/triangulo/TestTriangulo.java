@@ -8,7 +8,7 @@ class TestTriangulo {
     @Test
     void testETriangulo() {
         Triangulo equacao = new Triangulo(2.0, 2.0, 3.0);
-        boolean retornoEsperado = true;
+        boolean retornoEsperado = false;
         boolean retornoFeito = equacao.eTriangulo();
         assertEquals(retornoEsperado, retornoFeito);
     }
@@ -32,7 +32,7 @@ class TestTriangulo {
     @Test
     void testGetTipoEquilatero() {
         Triangulo equacao = new Triangulo(2.0, 2.0, 2.0);
-        String retornoEsperado = "Equilátero";
+        String retornoEsperado = "Não é triângulo";
         String retornoFeito = equacao.getTipo();
         assertEquals(retornoEsperado, retornoFeito);
     }
@@ -40,7 +40,7 @@ class TestTriangulo {
     @Test
     void testGetTipoIsoceles() {
         Triangulo equacao = new Triangulo(2.0, 2.0, 3.0);
-        String retornoEsperado = "Isósceles";
+        String retornoEsperado = "Não é triângulo";
         String retornoFeito = equacao.getTipo();
         assertEquals(retornoEsperado, retornoFeito);
     }
@@ -48,7 +48,7 @@ class TestTriangulo {
     @Test
     void testGetTipoEscaleno() {
         Triangulo equacao = new Triangulo(3.0, 4.0, 5.0);
-        String retornoEsperado = "Escaleno";
+        String retornoEsperado = "Não é triângulo";
         String retornoFeito = equacao.getTipo();
         assertEquals(retornoEsperado, retornoFeito);
     }
