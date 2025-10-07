@@ -53,20 +53,38 @@ public class Triangulo {
     /**
      * Verifica se os lados formam um triângulo.
      *
-     * @return Um lógico se é ou não um triângulo
+     * @return true se for triângulo, false caso contrário
      */
     public boolean eTriangulo() {
-       
-       return false; //Não é triângulo       
+        // Todos os lados devem ser positivos
+        if (valorA <= 0 || valorB <= 0 || valorC <= 0) {
+            return false;
+        }
+        // A soma de dois lados deve ser maior que o terceiro
+        if ((valorA + valorB) <= valorC || 
+            (valorA + valorC) <= valorB || 
+            (valorB + valorC) <= valorA) {
+            return false;
+        }
+        return true;
     }
 
     /**
-     * Retorna o tipo do triângulo
+     * Retorna o tipo do triângulo.
      *
-     * @return Um string com tipo do triângulo
+     * @return String com o tipo do triângulo
      */
-    public String getTipo() {        
-        return "Não é triângulo";        
-    }
- }
+    public String getTipo() {
+        if (!eTriangulo()) {
+            return "Não é triângulo";
+        }
 
+        if (valorA == valorB && valorB == valorC) {
+            return "Equilátero";
+        } else if (valorA == valorB || valorB == valorC || valorA == valorC) {
+            return "Isósceles";
+        } else {
+            return "Escaleno";
+        }
+    }
+}
